@@ -1,4 +1,4 @@
-# Plano de Testes — Validação do Cache no SGC
+# Plano de Testes: Validação do Cache no SGC
 
 ## O que é Cache?
 
@@ -102,9 +102,9 @@ python manage.py runserver
 
 ## Casos de Teste
 
-### Grupo 1 — Views HTML (`projeto/views.py`, cache manual)
+### Grupo 1: Views HTML (`projeto/views.py`, cache manual)
 
-#### TC-01 — Cache Miss na listagem geral
+#### TC-01. Cache Miss na listagem geral
 
 **Objetivo:** verificar que a primeira requisição consulta o banco e popula o cache.
 
@@ -119,7 +119,7 @@ python manage.py runserver
 
 ---
 
-#### TC-02 — Cache Hit na listagem geral
+#### TC-02. Cache Hit na listagem geral
 
 **Objetivo:** verificar que a segunda requisição usa o cache.
 
@@ -132,7 +132,7 @@ python manage.py runserver
 
 ---
 
-#### TC-03 — Expiração do cache (TTL = 45s)
+#### TC-03. Expiração do cache (TTL = 45s)
 
 **Objetivo:** confirmar que o cache expira corretamente após o TTL.
 
@@ -141,12 +141,12 @@ python manage.py runserver
 3. Acesse `GET /projetos/` novamente.
 
 **Resultado esperado:**
-- Nenhuma mensagem de `usou o cache` — novo cache miss ocorre.
+- Nenhuma mensagem de `usou o cache`, novo cache miss ocorre.
 - Banco é consultado novamente.
 
 ---
 
-#### TC-04 — Cache Miss e Hit na listagem por tag
+#### TC-04. Cache Miss e Hit na listagem por tag
 
 **Objetivo:** verificar o cache com chave dinâmica por tag.
 
@@ -157,7 +157,7 @@ python manage.py runserver
 
 ---
 
-#### TC-05 — Cache no detalhe do projeto
+#### TC-05. Cache no detalhe do projeto
 
 **Objetivo:** verificar que as três chaves do detalhe são populadas no cache.
 
@@ -168,9 +168,9 @@ python manage.py runserver
 
 ---
 
-### Grupo 2 — API REST (`api/views.py`, `@cache_page`)
+### Grupo 2: API REST (`api/views.py`, `@cache_page`)
 
-#### TC-06 — Cache Miss na API de listagem
+#### TC-06. Cache Miss na API de listagem
 
 **Objetivo:** verificar o primeiro acesso à API.
 
@@ -183,7 +183,7 @@ python manage.py runserver
 
 ---
 
-#### TC-07 — Cache Hit na API de listagem
+#### TC-07. Cache Hit na API de listagem
 
 **Objetivo:** confirmar que requisições seguintes são atendidas pelo cache por até 24h.
 
@@ -195,7 +195,7 @@ python manage.py runserver
 
 ---
 
-#### TC-08 — Cache no detalhe da API (autenticado)
+#### TC-08. Cache no detalhe da API (autenticado)
 
 **Objetivo:** verificar o cache no endpoint de detalhe protegido por autenticação.
 
@@ -218,7 +218,7 @@ curl http://127.0.0.1:8000/api/projetos/1 \
 
 ---
 
-#### TC-09 — Acesso não autenticado ao detalhe
+#### TC-09. Acesso não autenticado ao detalhe
 
 **Objetivo:** verificar que o endpoint protegido rejeita acesso sem token.
 
@@ -230,9 +230,9 @@ curl http://127.0.0.1:8000/api/projetos/1 \
 
 ---
 
-### Grupo 3 — Casos de Borda
+### Grupo 3: Casos de Borda
 
-#### TC-10 — Invalidação manual de cache
+#### TC-10. Invalidação manual de cache
 
 **Objetivo:** confirmar que deletar a chave manualmente força um novo cache miss.
 
@@ -249,7 +249,7 @@ Acesse `GET /projetos/` em seguida.
 
 ---
 
-#### TC-11 — Memcached indisponível
+#### TC-11. Memcached indisponível
 
 **Objetivo:** verificar o comportamento da aplicação quando o Memcached está fora do ar.
 
@@ -260,7 +260,7 @@ Acesse `GET /projetos/` em seguida.
 
 ---
 
-### Grupo 4 — Teste de Carga com JMeter
+### Grupo 4: Teste de Carga com JMeter
 
 Para medir o impacto do cache na performance, utilize o plano de testes JMeter já presente no repositório (veja a seção a seguir).
 

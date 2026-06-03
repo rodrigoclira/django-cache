@@ -194,3 +194,45 @@ def listar(request, tag_name = ""):
 
 [How to Use JMeter for Performance & Load Testing](https://www.guru99.com/jmeter-performance-testing.html)
 
+---
+
+## Testes Automatizados
+
+Os testes validam o comportamento do cache (miss e hit) sem depender do Memcached em execução. Eles usam o backend `LocMemCache` (cache em memória) via `override_settings`, isolando cada caso de teste.
+
+### Estrutura dos testes
+
+| Arquivo | Cobertura |
+|---|---|
+| `sgc/projeto/tests.py` | Cache manual das views HTML (`listar`, `listar_tag`, `exibir`) |
+| `sgc/api/tests.py` | Cache por `@cache_page` das views da API REST |
+
+### Como executar
+
+Na pasta `sgc/`, execute:
+
+```bash
+# Todos os testes de cache
+python manage.py test projeto api
+
+# Apenas as views HTML
+python manage.py test projeto
+
+# Apenas a API
+python manage.py test api
+
+# Com saída detalhada (recomendado)
+python manage.py test projeto api --verbosity=2
+```
+
+### Casos de teste incluídos
+
+**`projeto/tests.py`**
+- `ListarCacheTests` — verifica que a chave `all_projetos` é criada no miss, reutilizada no hit e recarregada após invalidação manual
+- `ListarTagCacheTests` — verifica chaves individuais por tag (`{tag}_projetos`) e isolamento entre tags distintas
+- `ExibirCacheTests` — verifica que as três chaves do detalhe (`{id}_projeto`, `{id}_colab`, `{id}_tags`) são populadas no miss e que nenhuma consulta ao banco ocorre no hit; também valida o redirecionamento para login em acesso sem autenticação
+
+**`api/tests.py`**
+- `ProjetoListViewCacheTests` — verifica status 200, estrutura da resposta e consistência dos dados entre requisições
+- `ProjetoDetailViewCacheTests` — verifica rejeição de acesso sem autenticação (401/403), retorno correto dos dados e consistência entre requisições autenticadas
+
